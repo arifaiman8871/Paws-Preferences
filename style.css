@@ -1,0 +1,234 @@
+body {
+  margin: 0;
+  padding: 0 10px 40px 10px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.header {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.app-title {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.app-subtitle {
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+/* --- Big Cat Card 550x520 --- */
+.card-container {
+  position: relative;
+  width: 100%;
+  max-width: 550px;
+  height: 520px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px 0;
+}
+
+.cat-card {
+  position: absolute;
+  width: 100%;
+  max-width: 550px;
+  height: 520px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  cursor: grab;
+  user-select: none;
+  transition: transform 0.1s ease;
+  overflow: hidden;
+}
+
+.cat-card:active {
+  cursor: grabbing;
+}
+
+.cat-card.swiping {
+  transition: none;
+}
+
+.cat-card.swiped-right {
+  animation: swipeRight 0.4s ease-out forwards;
+}
+
+.cat-card.swiped-left {
+  animation: swipeLeft 0.4s ease-out forwards;
+}
+
+@keyframes swipeRight {
+  to {
+    transform: translateX(150%) rotate(30deg);
+    opacity: 0;
+  }
+}
+
+@keyframes swipeLeft {
+  to {
+    transform: translateX(-150%) rotate(-30deg);
+    opacity: 0;
+  }
+}
+
+.cat-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+/* INDICATORS */
+.swipe-indicator {
+  position: absolute;
+  top: 50px;
+  font-size: 60px;
+  font-weight: bold;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.swipe-indicator.like {
+  right: 30px;
+  color: #4ade80;
+}
+
+.swipe-indicator.dislike {
+  left: 30px;
+  color: #f87171;
+}
+
+.swipe-indicator.visible {
+  opacity: 1;
+}
+
+/* BUTTONS */
+.button-container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 20px;
+}
+
+.action-button {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dislike-button {
+  background: #f87171;
+  color: white;
+}
+
+.like-button {
+  background: #4ade80;
+  color: white;
+}
+
+.counter {
+  text-align: center;
+  font-size: 16px;
+  margin-bottom: 20px;
+  opacity: 0.9;
+}
+
+/* RESULTS */
+.results-container {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.summary-box {
+  border: 2px solid white;
+  border-radius: 15px;
+  padding: 20px;
+  max-width: 800px;
+  width: 100%;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.06);
+  margin-bottom: 20px;
+}
+
+.liked-cats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 15px;
+  width: 100%;
+}
+
+.liked-cat-item {
+  aspect-ratio: 1;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.liked-cat-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.restart-button-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.restart-button {
+  background: white;
+  color: #667eea;
+  border: none;
+  padding: 15px 40px;
+  border-radius: 30px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* MOBILE FIX */
+@media (max-width: 480px) {
+  .card-container {
+    max-width: 100%;
+    height: 450px;
+  }
+
+  .cat-card {
+    max-width: 100%;
+    height: 450px;
+  }
+
+  .action-button {
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+  }
+
+  .liked-cats-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+}

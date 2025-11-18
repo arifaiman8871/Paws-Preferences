@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paws & Preferences</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <div class="header">
+      <h1 class="app-title" id="appTitle">Paws & Preferences</h1>
+      <p class="app-subtitle" id="appSubtitle">Find Your Favourite Kitty</p>
+    </div>
+
+    <div id="swipeView" class="swipe-view">
+      <div class="card-container" id="cardContainer">
+        <div class="loading" id="loadingIndicator">Loading adorable cats... 🐱</div>
+      </div>
+
+      <div class="button-container" id="buttonContainer" style="display: none;">
+        <button class="action-button dislike-button" id="dislikeBtn" aria-label="Dislike">✕</button>
+        <button class="action-button like-button" id="likeBtn" aria-label="Like">♥</button>
+      </div>
+
+      <div class="counter" id="counter"></div>
+    </div>
+
+    <div class="results-container" id="resultsView">
+      <div class="summary-box">
+        <h2 class="results-title" id="resultsTitle">Your Favourite Kitties!</h2>
+        <p class="results-stats" id="resultsStats"></p>
+        <div class="liked-cats-grid" id="likedCatsGrid"></div>
+      </div>
+      <div class="restart-button-container">
+        <button class="restart-button" id="restartBtn">Find More Cats</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
